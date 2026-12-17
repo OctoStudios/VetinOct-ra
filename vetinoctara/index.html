@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Visualizador interativo de anatomia bovina em 3D, desenvolvido pelo Octo VetinLab.">
+    <title>Vetinóctara | Anatomia bovina 3D</title>
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./vendor/three/three.module.js",
+          "three/addons/": "./vendor/three/addons/"
+        }
+      }
+    </script>
+    <link rel="stylesheet" href="./styles/anatomy.css">
+  </head>
+  <body>
+    <main class="anatomy-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Octo VetinLab · Vetinóctara</p>
+          <h1>Anatomia bovina 3D</h1>
+        </div>
+        <div class="animal-context" aria-label="Contexto do animal">
+          <span>Raça de referência</span>
+          <strong>Jersey</strong>
+        </div>
+      </header>
+
+      <section class="anatomy-workspace" aria-label="Visualização anatômica tridimensional">
+        <div class="viewer-card">
+          <div class="three-d-controls">
+            <span>Atlas anatômico · sistemas</span>
+            <div class="system-switch" role="group" aria-label="Sistema anatômico 3D">
+              <button class="system-button active" type="button" data-system="skeletal" aria-pressed="true">Esquelético</button>
+              <button class="system-button" type="button" data-system="muscular" aria-pressed="false">Muscular</button>
+              <button class="system-button" type="button" data-system="visceral" aria-pressed="false">Visceral</button>
+              <button class="system-button" type="button" data-system="integumentary" aria-pressed="false">Tegumentar</button>
+            </div>
+            <label class="three-d-structure-control" for="three-d-structure-select">
+              <span>Estrutura</span>
+              <select id="three-d-structure-select">
+                <option value="">Selecione uma estrutura</option>
+              </select>
+            </label>
+          </div>
+          <p id="three-d-credit" class="three-d-credit">
+            <strong>Crédito:</strong>
+            Modelos 3D do Vet Atlas / Ketbome. Consulte as fontes e licenças individuais antes de uso científico ou comercial.
+          </p>
+          <div id="anatomy-viewer" class="anatomy-viewer" aria-label="Modelo anatômico bovino tridimensional">
+            <p class="loading-label" role="status">Preparando visualização 3D...</p>
+          </div>
+        </div>
+
+        <aside class="information-panel" aria-labelledby="panel-title">
+          <p class="panel-kicker">Estrutura selecionada</p>
+          <h2 id="panel-title">Carregando sistema anatômico</h2>
+          <div id="panel-content" class="panel-content" aria-live="polite">
+            <p>Selecione uma estrutura no modelo ou utilize o seletor.</p>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <footer class="octo-watermark" aria-label="Créditos">
+      © Octo Studios 2026
+    </footer>
+
+    <script type="module" src="./scripts/anatomy-3d.js"></script>
+  </body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "systems": [
+    {
+      "id": "system.external",
+      "names": {
+        "pt-BR": "Anatomia externa",
+        "la": null
+      },
+      "status": "published"
+    }
+  ]
+}
